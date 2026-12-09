@@ -67,3 +67,19 @@ h1{font-size:clamp(39px,11vw,54px);overflow-wrap:normal}
 .js-reveal .reveal-item{opacity:0;transform:translate3d(0,42px,0) scale(.975);filter:blur(3px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.2,1),filter .7s ease;transition-delay:var(--reveal-delay,0ms)}
 .js-reveal .reveal-item.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 @media(prefers-reduced-motion:reduce){.js-reveal .reveal-item{opacity:1;transform:none;filter:none;transition:none}}
+
+/* AI creative showcase: mobile-friendly depth, particles and kinetic typography */
+.visual{transform-style:preserve-3d}
+.ambient-sparks{position:absolute;inset:0;pointer-events:none}
+.ambient-sparks i{position:absolute;width:5px;height:5px;border-radius:50%;background:#c4ff5e;box-shadow:0 0 12px #c4ff5e,0 0 25px #c4ff5e70;animation:sparkDrift 5s ease-in-out infinite}
+.ambient-sparks i:nth-child(1){left:9%;top:16%}.ambient-sparks i:nth-child(2){left:82%;top:12%;animation-delay:-1s}.ambient-sparks i:nth-child(3){left:5%;top:65%;animation-delay:-2.2s}.ambient-sparks i:nth-child(4){left:88%;top:80%;animation-delay:-3s}.ambient-sparks i:nth-child(5){left:55%;top:3%;animation-delay:-4s}.ambient-sparks i:nth-child(6){left:18%;top:89%;animation-delay:-1.8s}
+.ai-particles{position:absolute;inset:10% 0 15%;pointer-events:none;overflow:hidden}
+.ai-particles i{position:absolute;left:50%;top:45%;width:4px;height:4px;background:#d5ff91;border-radius:50%;box-shadow:0 0 10px #c4ff5e;animation:aiBurst 4.6s ease-out infinite;--dx:35px;--dy:-70px}
+.ai-particles i:nth-child(2){--dx:-54px;--dy:-38px;animation-delay:-.6s}.ai-particles i:nth-child(3){--dx:64px;--dy:32px;animation-delay:-1.2s}.ai-particles i:nth-child(4){--dx:-28px;--dy:90px;animation-delay:-1.8s}.ai-particles i:nth-child(5){--dx:15px;--dy:100px;animation-delay:-2.4s}.ai-particles i:nth-child(6){--dx:-75px;--dy:15px;animation-delay:-3s}.ai-particles i:nth-child(7){--dx:75px;--dy:-25px;animation-delay:-3.6s}.ai-particles i:nth-child(8){--dx:-15px;--dy:-90px;animation-delay:-4.2s}
+.screen strong{position:relative;z-index:2;text-shadow:0 0 18px #c4ff5e20}
+@keyframes sparkDrift{0%,100%{transform:translate3d(0,0,0) scale(.7);opacity:.25}50%{transform:translate3d(7px,-18px,0) scale(1.25);opacity:.95}}
+@keyframes aiBurst{0%{transform:translate3d(0,0,0) scale(.4);opacity:0}20%{opacity:1}75%{opacity:.7}100%{transform:translate3d(var(--dx),var(--dy),0) scale(.2);opacity:0}}
+/* Text motion uses the existing IntersectionObserver, now with stronger sequencing */
+.js-reveal .reveal-item{transition-duration:.85s,.95s,.85s;transform:translate3d(0,46px,0) scale(.97)}
+@media(max-width:520px){.ambient-sparks i{width:4px;height:4px}.ai-particles i{width:3px;height:3px}}
+@media(prefers-reduced-motion:reduce){.ambient-sparks i,.ai-particles i{animation:none;opacity:.5}.js-reveal .reveal-item{transform:none}}
