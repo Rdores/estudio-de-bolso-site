@@ -16,6 +16,4 @@ const itemObserver=new IntersectionObserver(entries=>{for(const entry of entries
 targets.forEach(el=>itemObserver.observe(el));
 }
 
-/* Lazy load 3D only when the visitor reaches its section */
-const demo3d=document.getElementById('demo3d');
-if(demo3d){if('IntersectionObserver' in window){const lazy3d=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){demo3d.src=demo3d.dataset.src;lazy3d.disconnect()}},{rootMargin:'250px'});lazy3d.observe(demo3d)}else{demo3d.src=demo3d.dataset.src}}
+/* O iframe 3D carrega diretamente; o navegador administra sua exibição. */
