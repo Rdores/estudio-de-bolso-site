@@ -22,3 +22,43 @@
 @keyframes revealWords{0%,100%{opacity:.72;transform:translateY(5px)}45%,70%{opacity:1;transform:translateY(0)}}
 @keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @media(prefers-reduced-motion:reduce){.visual::before,.phone,.orbit,.screen::before,.screen::after,.screen-symbol,.screen strong,.float-chip{animation:none!important}}
+
+/* Mobile-first refinement */
+body{overflow-x:hidden}
+.nav{position:relative;flex-wrap:wrap}
+.creator-signature{position:absolute;right:0;top:4px;font-size:10px;letter-spacing:.035em;color:#9eae9a;transition:color .2s}
+.creator-signature:hover{color:var(--accent)}
+.marquee{overflow:hidden;white-space:nowrap;text-align:left;padding:16px 0}
+.marquee-track{display:flex;width:max-content;animation:marqueeFlow 24s linear infinite}
+.marquee-track>span{flex:none;padding-right:30px}
+.marquee-track i{font-style:normal;color:var(--accent);margin:0 22px}
+@keyframes marqueeFlow{to{transform:translateX(-50%)}}
+.reveal{opacity:1;transform:none}
+.js-reveal .reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.js-reveal .reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+.nav{padding-top:38px}
+.creator-signature{top:12px;left:0;right:auto;font-size:9px}
+.hero{padding-top:48px;min-height:870px}
+.visual{right:50%;top:445px}
+.hero-bottom{bottom:24px;flex-wrap:wrap}
+}
+@media(max-width:520px){
+.wrap{width:calc(100% - 32px)}
+h1{font-size:clamp(39px,11vw,54px);overflow-wrap:normal}
+.hero{min-height:850px}
+.hero .lead{max-width:100%}
+.actions{gap:9px}
+.actions .btn{font-size:13px;padding:12px 15px}
+.visual{top:445px;transform:translateX(50%) scale(.66);transform-origin:center top}
+.hero-bottom{font-size:9px;gap:9px}
+.marquee{font-size:11px;letter-spacing:1px}
+.section h2{font-size:clamp(35px,9vw,48px)}
+.feature{min-height:unset}
+.cta-panel{padding:28px 22px}
+.cta-panel h2{font-size:clamp(33px,8vw,48px);overflow-wrap:anywhere}
+.coming{line-height:1.6}
+.footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:360px){.visual{top:475px;transform:translateX(50%) scale(.57)}.hero{min-height:835px}.hero-bottom{bottom:14px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.js-reveal .reveal{opacity:1;transform:none;transition:none}}
