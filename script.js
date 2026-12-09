@@ -15,3 +15,7 @@ targets.forEach((el,i)=>{el.classList.add('reveal-item');el.style.setProperty('-
 const itemObserver=new IntersectionObserver(entries=>{for(const entry of entries){entry.target.classList.toggle('is-visible',entry.isIntersecting)}},{threshold:0.08,rootMargin:'0px 0px -15px 0px'});
 targets.forEach(el=>itemObserver.observe(el));
 }
+
+/* Lazy load 3D only when the visitor reaches its section */
+const demo3d=document.getElementById('demo3d');
+if(demo3d){if('IntersectionObserver' in window){const lazy3d=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){demo3d.src=demo3d.dataset.src;lazy3d.disconnect()}},{rootMargin:'250px'});lazy3d.observe(demo3d)}else{demo3d.src=demo3d.dataset.src}}
