@@ -62,3 +62,8 @@ h1{font-size:clamp(39px,11vw,54px);overflow-wrap:normal}
 }
 @media(max-width:360px){.visual{top:475px;transform:translateX(50%) scale(.57)}.hero{min-height:835px}.hero-bottom{bottom:14px}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.js-reveal .reveal{opacity:1;transform:none;transition:none}}
+
+/* Entradas individuais, repetíveis e leves para celular */
+.js-reveal .reveal-item{opacity:0;transform:translate3d(0,42px,0) scale(.975);filter:blur(3px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.2,1),filter .7s ease;transition-delay:var(--reveal-delay,0ms)}
+.js-reveal .reveal-item.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+@media(prefers-reduced-motion:reduce){.js-reveal .reveal-item{opacity:1;transform:none;filter:none;transition:none}}
