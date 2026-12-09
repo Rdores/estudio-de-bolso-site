@@ -99,3 +99,20 @@ h1{font-size:clamp(39px,11vw,54px);overflow-wrap:normal}
 @keyframes kineticUnderline{0%,12%,65%,100%{transform:scaleX(0)}23%,48%{transform:scaleX(1)}}
 @media(max-width:650px){.cinematic-light::before,.cinematic-light::after{filter:blur(48px)}.cinematic-light{height:720px;opacity:.5}}
 @media(prefers-reduced-motion:reduce){.cinematic-light::before,.cinematic-light::after,.kinetic-accent,.kinetic-accent::after{animation:none}.kinetic-accent::after{transform:scaleX(1)}}
+
+/* Navigation redesign: accessible glass drawer and animated icon */
+.nav{z-index:30}
+.menu{position:relative;z-index:32;display:none;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #455f4d;border-radius:14px;background:#14221c;color:var(--accent);cursor:pointer;transition:background .25s,border-color .25s}
+.menu-lines{width:21px;height:17px;display:flex;flex-direction:column;justify-content:space-between}
+.menu-lines i{display:block;width:100%;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .2s}
+.menu[aria-expanded=true] .menu-lines i:first-child{transform:translateY(7.5px) rotate(45deg)}
+.menu[aria-expanded=true] .menu-lines i:nth-child(2){opacity:0}
+.menu[aria-expanded=true] .menu-lines i:last-child{transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:850px){
+.menu{display:flex}
+.nav nav,.nav nav.open{display:flex;position:absolute;z-index:31;top:calc(100% - 2px);left:0;right:0;flex-direction:column;gap:5px;padding:14px;background:linear-gradient(145deg,#192b26f5,#101a23fa);border:1px solid #526b50;border-radius:20px;box-shadow:0 22px 55px #0009;backdrop-filter:blur(16px);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-12px) scale(.98);transform-origin:top center;transition:opacity .26s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility .26s}
+.nav nav.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.nav nav a{padding:15px 16px;border-radius:12px;font-size:14px;font-weight:700;transition:background .2s,color .2s}
+.nav nav a:hover,.nav nav a:focus-visible{background:#c4ff5e18;color:var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){.menu-lines i,.nav nav{transition:none!important}}
