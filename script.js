@@ -6,3 +6,12 @@ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>entry.t
 sections.forEach(section=>observer.observe(section));
 document.documentElement.classList.add('js-reveal');
 }
+
+/* Revelação por elemento: entrada e saída com replay */
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+const selectors=['.section-head > *','.feature','.split > div > *','.steps > div','#faq > .kicker','#faq > h2','.faq > details','.cta-panel > *'];
+const targets=[...document.querySelectorAll(selectors.join(','))];
+targets.forEach((el,i)=>{el.classList.add('reveal-item');el.style.setProperty('--reveal-delay',((i%3)*90)+'ms')});
+const itemObserver=new IntersectionObserver(entries=>{for(const entry of entries){entry.target.classList.toggle('is-visible',entry.isIntersecting)}},{threshold:0.08,rootMargin:'0px 0px -15px 0px'});
+targets.forEach(el=>itemObserver.observe(el));
+}
